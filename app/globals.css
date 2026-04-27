@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #e07b4c;
+  --color-primary-hover: #d06a3b;
+  --color-primary-soft: #f5d6c3;
+
+  --color-ink: #2d2d2d;
+  --color-ink-muted: #4a4a4a;
+  --color-ink-soft: #6b6b6b;
+
+  --color-surface: #fbfaf7;
+  --color-surface-2: #f2efe8;
+
+  --color-stroke: rgba(45, 45, 45, 0.08);
+  --color-stroke-strong: rgba(45, 45, 45, 0.16);
+
+  --color-success: #2f8c5e;
+  --color-danger: #c44141;
+
+  --font-sans: var(--font-sunflower), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--color-ink);
+    background: #ffffff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Subtle dotted grid backdrop */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--color-stroke) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-stroke) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: -1px -1px;
+  }
+
+  /* Faint horizontal scan stripes — used inside the gate */
+  .bg-scanlines {
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 3px,
+      rgba(45, 45, 45, 0.04) 3px,
+      rgba(45, 45, 45, 0.04) 4px
+    );
+  }
+
+  /* Radial spotlight behind hero title */
+  .bg-spotlight {
+    background: radial-gradient(
+      ellipse 60% 50% at 50% 30%,
+      rgba(224, 123, 76, 0.10),
+      transparent 70%
+    );
+  }
+}
+
+/* Animated dot (used in "Live" badge) */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+/* Gate scan beam — animated background gradient */
+@keyframes gate-scan {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 200%; }
+}
+.gate-scan {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(224, 123, 76, 0.35) 48%,
+    rgba(224, 123, 76, 0.55) 50%,
+    rgba(224, 123, 76, 0.35) 52%,
+    transparent 100%
+  );
+  background-size: 100% 200%;
+  animation: gate-scan 3.2s ease-in-out infinite;
+}
+
+/* Hide scrollbar on horizontal pinned strips, if used */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
